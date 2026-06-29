@@ -362,6 +362,9 @@ def prediksi():
         probabilitas=probabilitas
     )
 
+@app.route('/cek_session')
+def cek_session():
+    return str(dict(session))
 # ======================
 # LOGOUT
 # ======================
