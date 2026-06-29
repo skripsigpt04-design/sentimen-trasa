@@ -22,6 +22,11 @@ except LookupError:
 app = Flask(__name__)
 app.secret_key = 'secretkey123'
 
+app.config.update(
+    SESSION_COOKIE_SAMESITE="None",
+    SESSION_COOKIE_SECURE=True
+)
+
 # ======================
 # LOAD MODEL & VECTORIZER
 # ======================
@@ -66,14 +71,22 @@ def preprocess(text):
 # ======================
 @app.route('/', methods=['GET', 'POST'])
 def login():
+
+    print("METHOD =", request.method)
+
     if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
+
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        print(username, password)
 
         if username == 'admin' and password == 'admin':
+            print("LOGIN BERHASIL")
             session['login'] = True
             return redirect(url_for('scraping'))
         else:
+            print("LOGIN GAGAL")
             flash('Login gagal!')
 
     return render_template('login.html')
