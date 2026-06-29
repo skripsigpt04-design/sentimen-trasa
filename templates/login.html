@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Analisis Sentimen Taman Slawi Ayu</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Font Inter (modern & clean) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* Card Login - clean & subtle */
+        .login-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 360px;
+            padding: 2rem 1.75rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Logo / Icon Area */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            background: #f0f2f5;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .icon-circle i {
+            font-size: 26px;
+            color: #2c5f4e;
+        }
+
+        .app-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1a2e2a;
+            letter-spacing: -0.2px;
+            margin-bottom: 0.25rem;
+        }
+
+        .app-subtitle {
+            font-size: 0.8rem;
+            color: #7a8e8a;
+            font-weight: 400;
+        }
+
+        /* Form Styling */
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6b7a77;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aaeb0;
+            font-size: 1rem;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control-custom:focus {
+            border-color: #9bb7b0;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 95, 78, 0.08);
+        }
+
+        .form-control-custom::placeholder {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        /* Button Login */
+        .btn-login {
+            background: #2c5f4e;
+            border: none;
+            padding: 0.7rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            width: 100%;
+            color: white;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-login:hover {
+            background: #234f41;
+            transform: translateY(-1px);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* Alert / Flash Message */
+        .alert-custom {
+            border-radius: 12px;
+            font-size: 0.8rem;
+            padding: 0.7rem 1rem;
+            margin-bottom: 1.25rem;
+            background-color: #fef3e8;
+            border: 1px solid #ffe4cc;
+            color: #b45f2b;
+        }
+
+        .alert-custom i {
+            margin-right: 6px;
+        }
+
+        /* Divider & Footer */
+        .info-footer {
+            text-align: center;
+            margin-top: 1.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid #edf2f4;
+            font-size: 0.7rem;
+            color: #94a8a5;
+        }
+
+        .info-footer i {
+            font-size: 0.65rem;
+            margin: 0 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem 1.25rem;
+            }
+            .app-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <!-- Logo & Brand -->
+    <div class="logo-area">
+        <div class="icon-circle">
+            <i class="bi bi-tree"></i>
+        </div>
+        <div class="app-title">Taman Rakyat Slawi Ayu</div>
+        <div class="app-subtitle">Analisis Sentimen · Naive Bayes</div>
+    </div>
+
+    <!-- Flash Messages (untuk Flask) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert-custom alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle"></i> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 0.7rem;"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Form Login -->
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="input-group-custom">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" 
+                   name="username" 
+                   class="form-control-custom" 
+                   placeholder="Username" 
+                   required 
+                   autofocus>
+        </div>
+
+        <div class="input-group-custom">
+            <i class="bi bi-lock input-icon"></i>
+            <input type="password" 
+                   name="password" 
+                   class="form-control-custom" 
+                   placeholder="Password" 
+                   required>
+        </div>
+
+        <button type="submit" class="btn-login">
+            Login
+        </button>
+    </form>
+
+    <!-- Footer Info -->
+    <div class="info-footer">
+        <i class="bi bi-flower1"></i> Sistem Klasifikasi Ulasan <i class="bi bi-flower1"></i>
+    </div>
+</div>
+
+<!-- Bootstrap JS (untuk alert close) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

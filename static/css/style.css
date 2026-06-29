@@ -1,0 +1,594 @@
+/* =====================================
+   GLOBAL
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f5f7fa;
+    color:#1a2e2a;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:260px;
+    height:100vh;
+    background:#fff;
+    border-right:1px solid #e9ecef;
+    display:flex;
+    flex-direction:column;
+    padding:2rem 0;
+}
+
+.sidebar-brand{
+    padding:0 1.5rem 1.5rem;
+    border-bottom:1px solid #eef2f4;
+    margin-bottom:1.5rem;
+}
+
+.sidebar-brand h4{
+    font-size:1.15rem;
+    font-weight:600;
+    color:#2c5f4e;
+    margin:0;
+}
+
+.sidebar-brand small{
+    color:#94a8a5;
+    font-size:.8rem;
+}
+
+.sidebar-nav{
+    flex:1;
+    padding:0 .75rem;
+}
+
+.nav-item{
+    margin-bottom:.35rem;
+}
+
+.nav-link-custom{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:.9rem 1rem;
+    border-radius:12px;
+    text-decoration:none;
+    color:#5a6f6b;
+    font-size:.95rem;
+    transition:.2s;
+}
+
+.nav-link-custom i{
+    font-size:1.2rem;
+    color:#8ca39f;
+}
+
+.nav-link-custom:hover{
+    background:#f8f9fa;
+    color:#2c5f4e;
+}
+
+.nav-link-custom:hover i{
+    color:#2c5f4e;
+}
+
+.nav-link-custom.active{
+    background:#f0f4f2;
+    color:#2c5f4e;
+    font-weight:500;
+}
+
+.nav-link-custom.active i{
+    color:#2c5f4e;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content{
+    margin-left:260px;
+    padding:2rem;
+}
+
+.page-header{
+    margin-bottom:2rem;
+}
+
+.page-header h2{
+    font-size:1.5rem;
+    font-weight:600;
+    margin-bottom:.25rem;
+}
+
+.page-header p{
+    color:#7a8e8a;
+    font-size:.85rem;
+    margin:0;
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.card-modern{
+    background:#fff;
+    border:1px solid #e9ecef;
+    border-radius:16px;
+    margin-bottom:1.5rem;
+}
+
+.card-header-custom{
+    padding:1rem 1.25rem;
+    border-bottom:1px solid #eef2f4;
+    font-weight:600;
+}
+
+.card-body-custom{
+    padding:1.5rem;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-control{
+    border-radius:12px;
+    border:1px solid #dce3e5;
+}
+
+.form-control:focus{
+    border-color:#2c5f4e;
+    box-shadow:0 0 0 .15rem rgba(44,95,78,.15);
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.btn-primary-custom{
+    background:#2c5f4e;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:.8rem 1.5rem;
+    font-size:.9rem;
+    font-weight:500;
+}
+
+.btn-primary-custom:hover{
+    background:#234f41;
+}
+
+.btn-success-custom{
+    background:#198754;
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:.8rem 1.5rem;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn-success-custom:hover{
+    background:#157347;
+    color:white;
+}
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.summary-card{
+    background:#fff;
+    border:1px solid #e9ecef;
+    border-radius:16px;
+    padding:1.5rem;
+    text-align:center;
+    height:100%;
+}
+
+.summary-card h3{
+    color:#2c5f4e;
+    font-size:2.5rem;
+    font-weight:700;
+    margin-bottom:.5rem;
+}
+
+.summary-card p{
+    margin:0;
+    color:#7a8e8a;
+}
+
+.stat-card{
+    background:#fff;
+    border:1px solid #e9ecef;
+    border-radius:16px;
+    padding:1.5rem;
+    text-align:center;
+}
+
+.stat-icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 1rem;
+}
+
+.stat-icon.positif{
+    background:#eefcf3;
+    color:#198754;
+}
+
+.stat-icon.negatif{
+    background:#fff1f1;
+    color:#dc3545;
+}
+
+.stat-number{
+    font-size:1.8rem;
+    font-weight:700;
+}
+
+.stat-label{
+    color:#7a8e8a;
+    font-size:.9rem;
+}
+
+/* =====================================
+   SCRAPING
+===================================== */
+
+.scraping-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#f0f4f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+}
+
+.scraping-icon i{
+    font-size:40px;
+    color:#2c5f4e;
+}
+
+.info-box{
+    background:#f8faf9;
+    border:1px solid #e2e8e4;
+    border-radius:16px;
+    padding:1.5rem;
+}
+
+.progress{
+    height:12px;
+    border-radius:10px;
+}
+
+/* =====================================
+   PREPROCESSING
+===================================== */
+
+.before-box{
+    background:#fff1f1;
+    border-left:4px solid #dc3545;
+    border-radius:12px;
+    padding:1rem;
+}
+
+.after-box{
+    background:#eefcf3;
+    border-left:4px solid #198754;
+    border-radius:12px;
+    padding:1rem;
+}
+
+.before-box h5,
+.after-box h5{
+    font-weight:600;
+    margin-bottom:.5rem;
+}
+
+.after-box hr{
+    margin:12px 0;
+}
+
+.step-item{
+    background:#f8faf9;
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    font-weight:500;
+}
+
+.step-item i{
+    color:#198754;
+    margin-right:8px;
+}
+
+/* =====================================
+   WORDCLOUD / CHART
+===================================== */
+
+.chart-container{
+    background:#fff;
+    border:1px solid #e9ecef;
+    border-radius:16px;
+    padding:1rem;
+}
+
+.wordcloud-img{
+    width:100%;
+    border-radius:12px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer{
+    margin-top:2rem;
+    text-align:center;
+    color:#94a8a5;
+    font-size:.85rem;
+}
+
+/* =====================================
+   MODAL LOGOUT
+===================================== */
+
+.logout-modal{
+    border:none;
+    border-radius:18px;
+}
+
+.btn-cancel{
+    border:none;
+    background:#e9ecef;
+    padding:.6rem 1.2rem;
+    border-radius:10px;
+}
+
+.btn-logout{
+    background:#dc3545;
+    color:white;
+    text-decoration:none;
+    padding:.6rem 1.2rem;
+    border-radius:10px;
+}
+
+.btn-logout:hover{
+    color:white;
+    background:#bb2d3b;
+}
+/* =====================================
+   DASHBOARD TAMBAHAN
+===================================== */
+
+.card-modern:hover{
+    box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+
+.upload-area{
+    border:1.5px dashed #d4dee0;
+    border-radius:14px;
+    padding:1.5rem;
+    text-align:center;
+    background:#fafcfb;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.upload-area:hover{
+    border-color:#9bb7b0;
+    background:#fff;
+}
+
+.upload-area i{
+    font-size:2rem;
+    color:#9bb7b0;
+    margin-bottom:.75rem;
+}
+
+.upload-area h6{
+    font-size:.85rem;
+    font-weight:500;
+    margin-bottom:.25rem;
+    color:#2c5f4e;
+}
+
+.upload-area p{
+    font-size:.7rem;
+    color:#94a8a5;
+    margin:0;
+}
+
+.stat-percent{
+    font-size:.7rem;
+    margin-top:.5rem;
+}
+
+.keyword-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.keyword-list li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:.6rem 0;
+    border-bottom:1px solid #f0f2f4;
+    font-size:.8rem;
+}
+
+.keyword-list li:last-child{
+    border-bottom:none;
+}
+
+.keyword-badge{
+    background:#f0f2f5;
+    padding:.2rem .6rem;
+    border-radius:20px;
+    font-size:.7rem;
+    font-weight:500;
+    color:#5a6f6b;
+}
+
+.keyword-freq{
+    font-weight:600;
+    color:#2c5f4e;
+}
+
+.alert-info-modern{
+    background:#f8faf9;
+    border:1px solid #e2e8e4;
+    border-radius:14px;
+    color:#5a6f6b;
+    font-size:.85rem;
+    padding:1rem;
+}
+
+.progress-custom{
+    height:12px;
+    background:#edf2f0;
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;
+}
+
+.progress-bar-positif{
+    background:#2c7a4d;
+    height:100%;
+    transition:width .4s ease;
+}
+
+.progress-bar-negatif{
+    background:#dc3545;
+    height:100%;
+    transition:width .4s ease;
+}
+
+.wordcloud-img{
+    width:100%;
+    border-radius:12px;
+    border:1px solid #eef2f4;
+    transition:.2s;
+}
+
+.wordcloud-img:hover{
+    transform:scale(1.01);
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:768px){
+
+    .sidebar{
+        width:220px;
+    }
+
+    .main-content{
+        margin-left:220px;
+        padding:1.5rem;
+    }
+
+    .stat-number{
+        font-size:1.4rem;
+    }
+}
+
+@media (max-width:576px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        z-index:1000;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+}
+
+/* =====================================
+   MODAL LOGOUT DASHBOARD
+===================================== */
+
+.logout-modal{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+
+.logout-modal .modal-header{
+    border-bottom:1px solid #eef2f4;
+    padding:1rem 1.25rem;
+}
+
+.logout-modal .modal-title{
+    font-size:1rem;
+    font-weight:600;
+    color:#1a2e2a;
+}
+
+.logout-modal .modal-body{
+    padding:1.25rem;
+    font-size:.85rem;
+    color:#5a6f6b;
+}
+
+.logout-modal .modal-footer{
+    border-top:1px solid #eef2f4;
+    padding:1rem 1.25rem;
+}
+
+.btn-cancel{
+    border:none;
+    background:#f0f2f5;
+    color:#5a6f6b;
+    border-radius:10px;
+    padding:.5rem 1rem;
+    font-size:.8rem;
+    font-weight:500;
+}
+
+.btn-cancel:hover{
+    background:#e7eaed;
+}
+
+.btn-logout{
+    text-decoration:none;
+    background:#2c5f4e;
+    color:white;
+    border-radius:10px;
+    padding:.5rem 1rem;
+    font-size:.8rem;
+    font-weight:500;
+}
+
+.btn-logout:hover{
+    background:#234f41;
+    color:white;
+}

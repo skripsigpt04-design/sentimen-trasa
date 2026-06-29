@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi | Analisis Sentimen Taman Rakyat Slawi Ayu</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="sidebar-brand">
+        <h4>Taman Rakyat Slawi Ayu</h4>
+        <small>Analisis Sentimen</small>
+    </div>
+
+    <div class="sidebar-nav">
+
+        <!-- Pengambilan Data -->
+        <div class="nav-item">
+            <a href="/scraping" class="nav-link-custom">
+                <i class="bi bi-cloud-download"></i>
+                <span>Pengambilan Data</span>
+            </a>
+        </div>
+
+        <!-- Prapemrosesan -->
+        <div class="nav-item">
+            <a href="/preprocessing" class="nav-link-custom">
+                <i class="bi bi-gear"></i>
+                <span>Prapemrosesan Data</span>
+            </a>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="nav-item">
+            <a href="/dashboard" class="nav-link-custom">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </div>
+
+        <!-- Prediksi -->
+        <div class="nav-item">
+            <a href="/prediksi" class="nav-link-custom">
+                <i class="bi bi-chat-dots"></i>
+                <span>Prediksi</span>
+            </a>
+        </div>
+
+        <!-- Logout -->
+        <div class="nav-item">
+            <a href="#" 
+               data-bs-toggle="modal"
+               data-bs-target="#logoutModal"
+               class="nav-link-custom">
+
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="main-content">
+
+    <div class="page-header">
+        <h2>Prediksi Sentimen</h2>
+        <p>Masukkan ulasan untuk mengetahui hasil klasifikasi sentimen secara otomatis</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="card-modern">
+
+        <div class="card-header-custom">
+            <i class="bi bi-chat-square-text me-2"></i>
+            Input Ulasan
+        </div>
+
+        <div class="card-body-custom">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <textarea
+                        name="teks"
+                        rows="6"
+                        class="form-control"
+                        placeholder="Masukkan ulasan di sini..."
+                        required>{{ request.form.get('teks','') }}</textarea>
+                </div>
+
+                <button type="submit" class="btn-primary-custom">
+                    <i class="bi bi-search me-1"></i>
+                    Prediksi Sentimen
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+{% if hasil %}
+<div class="card-modern">
+
+    <div class="card-header-custom">
+        <i class="bi bi-bar-chart-line me-2"></i>
+        Hasil Prediksi
+    </div>
+
+    <div class="card-body-custom">
+
+        <div class="row g-3">
+
+            <!-- HASIL -->
+            <div class="col-md-6">
+                <div class="stat-card">
+
+                    {% if hasil|lower == "positif" %}
+                    <div class="stat-icon positif">
+                        <i class="bi bi-emoji-smile fs-4"></i>
+                    </div>
+                    {% else %}
+                    <div class="stat-icon negatif">
+                        <i class="bi bi-emoji-frown fs-4"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="stat-number">
+                        {{ hasil|capitalize }}
+                    </div>
+
+                    <div class="stat-label">
+                        Hasil Klasifikasi
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PROBABILITAS -->
+            <div class="col-md-6">
+                <div class="stat-card">
+
+                    <div class="stat-icon positif">
+                        <i class="bi bi-percent fs-4"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ probabilitas }}
+                    </div>
+
+                    <div class="stat-label">
+                        Probabilitas
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endif %}
+
+    <div class="footer">
+        <i class="bi bi-flower1"></i>
+        Analisis Sentimen Ulasan Taman Rakyat Slawi Ayu Menggunakan Naive Bayes
+        <i class="bi bi-flower1"></i>
+    </div>
+
+</div>
+
+<!-- MODAL LOGOUT -->
+    <div class="modal fade" id="logoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content logout-modal">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Logout Sistem
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-0">
+                        Anda akan keluar dari sistem Analisis Sentimen.
+                        Apakah ingin melanjutkan?
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn-cancel"
+                            data-bs-dismiss="modal">
+                        Batal
+                    </button>
+
+                    <a href="/logout" class="btn-logout">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
